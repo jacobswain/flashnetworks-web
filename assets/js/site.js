@@ -45,6 +45,22 @@
     });
   }
 
+  // Sections fade up as they scroll into view (CSS skips this when reduced motion is set).
+  var reveal = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveal.forEach(function (el) { io.observe(el); });
+  } else {
+    reveal.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
   // Contact form: a static site can't post, so Send opens the visitor's email app.
   var form = document.querySelector(".contact-form");
   if (form) {

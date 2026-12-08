@@ -45,6 +45,12 @@ await build({
 });
 const { pages, render } = await import(pathToFileURL(out).href);
 
+// Short content hashes on site.css and site.js, so a new deploy never shows a stale cached copy.
+const { createHash } = await import("node:crypto");
+const hashOf = async (f) => createHash("sha256").update(await readFile(path.join(root, f))).digest("hex").slice(0, 8);
+const cssV = await hashOf("assets/css/site.css");
+const jsV = await hashOf("assets/js/site.js");
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 for (const page of pages) {
@@ -74,8 +80,9 @@ for (const page of pages) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${up}assets/css/${cssName}">
-  <link rel="stylesheet" href="${up}assets/css/site.css">
-  <script src="${up}assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="${up}assets/css/site.css?v=${cssV}">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="${up}assets/js/site.js?v=${jsV}" defer></script>
 </head>
 <body>
 ${body}

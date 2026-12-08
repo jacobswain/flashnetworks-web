@@ -4,8 +4,8 @@
 // Layout language, taken from the two product surfaces Mike likes:
 // - Easy Traffic (traffic.flashnetworks.net/app): warm canvas, white cards with hairlines and a soft
 //   shadow, semibold titles at app sizes, stat cards divided by hairlines, quiet sentence-case labels.
-// - The affiliate portal sign-in (affiliates.flashnetworks.net/login): the dark ink shell with the
-//   khaki indicator bar, the khaki vector wordmark and the broadcast rings.
+// - The affiliate portal sign-in (affiliates.flashnetworks.net/login): the khaki indicator bar, the
+//   vector wordmark and the broadcast rings, on light surfaces (Mike prefers light backgrounds).
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -72,6 +72,10 @@ const ICONS = {
   arrow: ["M5 12h14", "m12 5 7 7-7 7"],
   external: ["M15 3h6v6", "M10 14 21 3", "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"],
   check: ["M20 6 9 17l-5-5"],
+  file: ["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", "M14 2v4a2 2 0 0 0 2 2h4", "M10 9H8", "M16 13H8", "M16 17H8"],
+  receipt: ["M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z", "M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8", "M12 17.5v-11"],
+  users: ["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0", "M22 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
+  "radio-tower": ["M4.9 16.1C1 12.2 1 5.8 4.9 1.9", "M7.8 4.7a6.14 6.14 0 0 0-.8 7.5", "M12 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M16.2 4.8c2 2 2.26 5.11.8 7.47", "M19.1 1.9a9.96 9.96 0 0 1 0 14.1", "M9.5 18h5", "m8 22 4-11 4 11"],
 };
 function Svg({ name, className }) {
   return (
@@ -83,9 +87,9 @@ function Svg({ name, className }) {
   );
 }
 
-function ArrowLink({ href, children, external = false }) {
+function ArrowLink({ href, children, external = false, stretch = false }) {
   return (
-    <a className="site-link" href={href}>
+    <a className={stretch ? "site-link site-link--stretch" : "site-link"} href={href}>
       {children}
       <Svg name={external ? "external" : "arrow"} className="site-link__icon" />
     </a>
@@ -101,7 +105,7 @@ function Section({ id, label, title, lede, children, className = "" }) {
     <section id={id} aria-labelledby={titleId} className={`site-section ${className}`.trim()}>
       <div className="site-container">
         {title ? (
-          <header className="site-intro">
+          <header className="site-intro" data-reveal="">
             {label ? <p className="site-label">{label}</p> : null}
             <h2 id={titleId} className="site-h2">
               {title}
@@ -115,7 +119,7 @@ function Section({ id, label, title, lede, children, className = "" }) {
   );
 }
 
-// The dark shell band from the portal: khaki bar, rings, light text.
+// The page hero: white, with the portal's khaki bar and broadcast rings.
 function ShellHero({ label, title, lede, actions, aside }) {
   return (
     <section className="site-hero" aria-labelledby="page-title">
@@ -123,12 +127,7 @@ function ShellHero({ label, title, lede, actions, aside }) {
       <Rings />
       <div className="site-container site-hero__grid">
         <div className="site-hero__text">
-          {label ? (
-            <p className="site-shell-label">
-              <span className="site-shell-label__rule" aria-hidden="true" />
-              {label}
-            </p>
-          ) : null}
+          {label ? <p className="site-label">{label}</p> : null}
           <h1 id="page-title" className="site-h1">
             {title}
           </h1>
@@ -207,14 +206,16 @@ function ServicePreview({ service, base }) {
 
 function ServiceCard({ s, base }) {
   return (
-    <li className="site-card">
+    <li className="site-card site-card--link" data-reveal="">
       <span className="site-icon">
         <Svg name={s.id} />
       </span>
       <p className="site-card__label">{s.name}</p>
       <h3 className="site-h3">{s.tagline}</h3>
       <p className="site-card__text">{s.summary}</p>
-      <ArrowLink href={`${base}${s.id}/`}>Explore {s.name}</ArrowLink>
+      <ArrowLink href={`${base}${s.id}/`} stretch>
+        Explore {s.name}
+      </ArrowLink>
     </li>
   );
 }
@@ -222,14 +223,14 @@ function ServiceCard({ s, base }) {
 // Four figures in one card divided by hairlines, like Easy Traffic's overview.
 function StatStrip() {
   return (
-    <ul className="site-stats" aria-label="Flash Networks by the numbers">
+    <ul data-reveal="" className="site-stats" aria-label="Flash Networks by the numbers">
       {stats.map((st) => (
         <li key={st.label} className="site-stat">
-          <p className="site-stat__label">{st.label}</p>
           <p className="site-stat__value">
             {st.value}
             {st.suffix ?? ""}
           </p>
+          <p className="site-stat__label">{st.label}</p>
           <p className="site-stat__hint">{st.hint}</p>
         </li>
       ))}
@@ -237,18 +238,45 @@ function StatStrip() {
   );
 }
 
-// The portal's sign-in panel, as a picture of the portal.
-function PortalPanel() {
+// A picture of the affiliate portal: a station's page, drawn like the hero's app card.
+// Illustrative, so it carries no figures or real call letters.
+function PortalPreview() {
+  const rows = [
+    { icon: "robot-radio", item: "Programming", detail: "The News Flash, The Sports Flash", status: "Active", tone: "success" },
+    { icon: "file", item: "Files", detail: "Morning sports update", status: "New", tone: "info" },
+    { icon: "receipt", item: "Billing", detail: "This month's invoice", status: "Paid", tone: "success" },
+    { icon: "users", item: "Contacts", detail: "GM, engineering, traffic, billing", status: "Up to date", tone: "neutral" },
+  ];
   return (
-    <div className="site-portal-panel" aria-hidden="true">
-      <div className="site-bar" />
-      <Rings />
-      <Logo className="site-portal-panel__logo" />
-      <p className="site-shell-label">
-        <span className="site-shell-label__rule" />
-        Affiliate portal
-      </p>
-      <p className="site-portal-panel__title">{portal.panelTitle}</p>
+    <div className="site-portal" aria-hidden="true">
+      <div className="site-portal__bar" />
+      <div className="site-portal__top">
+        <Logo className="site-portal__logo" />
+        <span className="site-portal__tag">Affiliate portal</span>
+      </div>
+      <div className="site-portal__station">
+        <span className="site-portal__avatar">
+          <Svg name="radio-tower" />
+        </span>
+        <span>
+          <span className="site-portal__name">Your station</span>
+          <span className="site-preview__service">Signed in as General Manager</span>
+        </span>
+      </div>
+      <ul className="site-preview__list">
+        {rows.map((r) => (
+          <li key={r.item} className="site-preview__row">
+            <span className="site-preview__icon">
+              <Svg name={r.icon} />
+            </span>
+            <span className="site-preview__text">
+              <span className="site-preview__item">{r.item}</span>
+              <span className="site-preview__service">{r.detail}</span>
+            </span>
+            <StatusBadge tone={r.tone}>{r.status}</StatusBadge>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -257,7 +285,7 @@ function ClosingCta({ base, title = cta.title, description = cta.description, la
   return (
     <section className="site-section site-section--cta" aria-labelledby="cta-title">
       <div className="site-container">
-        <div className="site-cta">
+        <div className="site-cta" data-reveal="">
           <div className="site-cta__text">
             <h2 id="cta-title" className="site-h2">
               {title}
@@ -397,7 +425,7 @@ function Home() {
         <StatStrip />
         <ul className="site-grid site-grid--3">
           {networks.map((n) => (
-            <li key={n.id} className="site-card site-card--network">
+            <li key={n.id} className="site-card site-card--network site-card--link" data-reveal="">
               <div className="site-card__media">
                 <img src={n.logo.src} alt={n.logo.alt} width={n.logo.width} height={n.logo.height} loading="lazy" />
               </div>
@@ -408,12 +436,14 @@ function Home() {
                 </p>
                 <h3 className="site-h3">{n.title}</h3>
                 <p className="site-card__text">{n.summary}</p>
-                <ArrowLink href="contact/">{n.action.label}</ArrowLink>
+                <ArrowLink href="contact/" stretch>
+                  {n.action.label}
+                </ArrowLink>
               </div>
             </li>
           ))}
         </ul>
-        <ul className="site-pillars">
+        <ul className="site-pillars" data-reveal="">
           {pillars.map((p) => (
             <li key={p.title} className="site-pillar">
               <span className="site-pillar__icon">
@@ -430,7 +460,7 @@ function Home() {
 
       <section id="affiliates" aria-labelledby="affiliates-title" className="site-section">
         <div className="site-container site-split">
-          <div className="site-split__text">
+          <div className="site-split__text" data-reveal="">
             <p className="site-label">{portal.eyebrow}</p>
             <h2 id="affiliates-title" className="site-h2">
               {portal.title}
@@ -457,7 +487,7 @@ function Home() {
               </a>
             </div>
           </div>
-          <PortalPanel />
+          <PortalPreview />
         </div>
       </section>
 
@@ -487,7 +517,7 @@ function ServicePage({ service }) {
         aside={<ServicePreview service={service} base={base} />}
       />
       <Section id="features" label="What's included" title={`Everything ${service.name} does for you.`}>
-        <ul className={`site-feature-panel site-feature-panel--${service.features.length % 3 === 0 ? 3 : 2}`}>
+        <ul data-reveal="" className={`site-feature-panel site-feature-panel--${service.features.length % 3 === 0 ? 3 : 2}`}>
           {service.features.map((f) => (
             <li key={f.title} className="site-feature">
               <h3 className="site-feature__title">{f.title}</h3>
