@@ -18,3 +18,123 @@
 
 .contact-form__note { margin-top: var(--fl-space-4); }
 .fl-mk-contact-block__media img { display: block; width: 100%; height: auto; border-radius: var(--fl-radius-lg); }
+
+/* ======================================================================
+   App feel. The marketing components tuned toward the product UI (Easy
+   Traffic, the design-system docs): canvas background with white cards,
+   hairline borders and soft shadows, semibold titles at app sizes, and
+   no Flash-red accents. Tokens only.
+   ====================================================================== */
+body { background: var(--fl-canvas); }
+
+/* Bands sit on the canvas; content lives in cards. */
+.fl-mk-band--default, .fl-mk-band--sunken { --_mk-band-bg: var(--fl-canvas); border-top: 0; }
+.fl-mk-band { padding-block: clamp(var(--fl-space-10), 6vw, var(--fl-space-20)); }
+.fl-mk-hero { background: var(--fl-canvas); }
+.fl-mk-hero__inner { padding-block: clamp(var(--fl-space-12), 7vw, var(--fl-space-24)) clamp(var(--fl-space-6), 3vw, var(--fl-space-10)); }
+
+/* Type: semibold, tight, app-sized. */
+.fl-mk-hero__title {
+  font-weight: var(--fl-font-weight-semibold);
+  font-size: clamp(var(--fl-font-size-4xl), 1rem + 3.2vw, var(--fl-font-size-6xl));
+  line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance;
+}
+.fl-mk-hero__lede, .fl-mk-intro__text { font-size: var(--fl-font-size-lg); }
+.fl-mk-intro__title, .fl-mk-cta__title {
+  font-weight: var(--fl-font-weight-semibold);
+  font-size: clamp(var(--fl-font-size-2xl), 1rem + 1.4vw, var(--fl-font-size-4xl));
+  line-height: 1.15; letter-spacing: -0.02em;
+}
+.fl-mk-product__title {
+  font-weight: var(--fl-font-weight-semibold);
+  font-size: clamp(var(--fl-font-size-2xl), 1rem + 1.2vw, var(--fl-font-size-4xl));
+  line-height: 1.15; letter-spacing: -0.02em;
+}
+.fl-mk-product-card__title, .fl-mk-feature__title { font-weight: var(--fl-font-weight-semibold); letter-spacing: -0.01em; }
+
+/* Labels: quiet, no red rule. */
+.fl-mk-eyebrow__mark, .fl-mk-product__rule { display: none; }
+.fl-mk-eyebrow--pill { background: var(--fl-surface); box-shadow: var(--fl-shadow-xs); }
+.fl-mk-eyebrow--rule, .fl-mk-eyebrow--plain { color: var(--fl-text-tertiary); }
+
+/* Cards: hairline border plus the card shadow, lifting on hover where interactive. */
+.fl-mk-product-card, .fl-mk-feature, .fl-card { box-shadow: var(--fl-shadow-card); }
+.fl-mk-product-card { transition: box-shadow var(--fl-duration-fast) ease-out, transform var(--fl-duration-fast) ease-out; }
+.fl-mk-product-card:hover { box-shadow: var(--fl-shadow-card-hover); }
+.fl-mk-feature__num { font-size: var(--fl-font-size-2xl); font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-tertiary); }
+
+/* Networks: each product row is a card. */
+.fl-mk-products { display: grid; gap: var(--fl-space-4); }
+.fl-mk-products > .fl-mk-product,
+.fl-mk-products > .fl-mk-product:first-child,
+.fl-mk-products > .fl-mk-product:last-child {
+  padding: clamp(var(--fl-space-6), 4vw, var(--fl-space-12));
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl);
+  box-shadow: var(--fl-shadow-card);
+}
+.fl-mk-products > .fl-mk-product + .fl-mk-product { border-top: 1px solid var(--fl-border); }
+.fl-mk-product__media img { width: clamp(9rem, 20vw, 13rem); }
+
+/* Icon tile on service cards, like the app's stat cards. */
+.site-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--fl-space-10); height: var(--fl-space-10);
+  border: 1px solid var(--fl-border); border-radius: var(--fl-radius-md);
+  background: var(--fl-surface-sunken); color: var(--fl-text-primary);
+}
+.site-icon svg { width: 1.25rem; height: 1.25rem; }
+.site-services .fl-mk-product__name { margin: var(--fl-space-2) 0 0; }
+
+/* Hero preview card. */
+.site-preview { width: 100%; max-width: 30rem; margin-inline: auto; text-align: start; }
+.site-preview__list { margin: 0; padding: 0; list-style: none; }
+.site-preview__row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--fl-space-4);
+  padding: var(--fl-space-3) var(--fl-space-5);
+  border-top: 1px solid var(--fl-border-subtle);
+}
+.site-preview__text { display: flex; flex-direction: column; min-width: 0; }
+.site-preview__item { font-size: var(--fl-font-size-sm); font-weight: var(--fl-font-weight-medium); color: var(--fl-text-primary); }
+.site-preview__service { font-size: var(--fl-font-size-xs); color: var(--fl-text-tertiary); }
+
+/* Numbers: one stat card, as in the app's overview. */
+.site-stats { padding-block: 0; }
+
+/* Closing band: the dark shell, like the app's side navigation, framed as a card. */
+.fl-mk-cta.fl-mk-band--inverse { background: var(--fl-canvas); }
+.fl-mk-cta.fl-mk-band--inverse > .fl-mk-band__inner {
+  background: var(--fl-shell-bg); border-radius: var(--fl-radius-xl);
+  padding: clamp(var(--fl-space-10), 6vw, var(--fl-space-16)) clamp(var(--fl-space-6), 4vw, var(--fl-space-12));
+  max-width: var(--fl-content-max);
+}
+
+/* Footer on the canvas, hairline above. */
+.fl-mk-footer { background: var(--fl-canvas); border-top: 1px solid var(--fl-border); }
+
+/* Contact: the form in a card. */
+.fl-mk-contact-block__form {
+  padding: clamp(var(--fl-space-6), 3vw, var(--fl-space-8));
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl);
+  box-shadow: var(--fl-shadow-card);
+}
+
+/* Stats fill the row as four equal cards. */
+.site-stats .fl-stat-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--fl-space-4); }
+.site-stats .fl-stat { padding: var(--fl-space-5) var(--fl-space-6); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card); }
+
+/* Sentence-case labels, as in the apps (overlines are not uppercase). */
+.fl-mk-eyebrow, .fl-mk-product__name, .fl-mk-product__label {
+  text-transform: none; letter-spacing: 0; font-size: var(--fl-font-size-sm); font-weight: var(--fl-font-weight-medium);
+}
+.fl-mk-product__label { color: var(--fl-text-secondary); }
+
+/* Keep the dark closing card inside the page gutters. */
+.fl-mk-cta.fl-mk-band--inverse { padding-inline: var(--fl-page-gutter); }
+
+/* Space between the hero text and the preview card when they stack. */
+.fl-mk-hero__media { margin-top: var(--fl-space-10); }
+@media (min-width: 1024px) { .fl-mk-hero__media { margin-top: 0; } }
+
+/* Accents stay neutral, like the apps: ink arrows and current-page marker instead of Flash red. */
+.fl-mk-textlink__icon { color: var(--fl-text-secondary); }
+.fl-mk-header__link[aria-current]::after { background: var(--fl-text-primary); }

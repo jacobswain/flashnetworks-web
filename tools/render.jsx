@@ -5,11 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   MarketingHeader,
   Hero,
-  Highlight,
   MarketingSection,
   FeatureGrid,
   ProductShowcase,
-  StatBand,
   CtaBand,
   ContactBlock,
   ContactDetails,
@@ -21,6 +19,12 @@ import {
   FormActions,
   FormStatus,
   buttonClasses,
+  Card,
+  CardHeader,
+  CardBody,
+  Stat,
+  StatGroup,
+  StatusBadge,
 } from "@flashnetworks/design-system";
 import { site, hero, services, networks, stats, pillars, cta, contact } from "./content.mjs";
 
@@ -87,6 +91,72 @@ function MenuTemplate({ base, current, isHome }) {
   );
 }
 
+// Lucide icon paths (the design system's icon set), inlined so the static pages carry no JS.
+const ICONS = {
+  "robot-radio": ["M4.9 19.1C1 15.2 1 8.8 4.9 4.9", "M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5", "M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5", "M19.1 4.9C23 8.8 23 15.1 19.1 19", "M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],
+  "easy-traffic": ["M8 2v4", "M16 2v4", "M3 10h18", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "m9 16 2 2 4-4"],
+  "easy-stream": ["M2 12h2", "M6 8v8", "M10 5v14", "M14 9v6", "M18 7v10", "M22 12h-2"],
+};
+function Icon({ name }) {
+  return (
+    <span className="site-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        {ICONS[name].map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
+    </span>
+  );
+}
+
+// The hero's right column: what a station's day looks like across the three services, drawn with
+// the same components the apps use (Card, StatusBadge). Illustrative, so no figures.
+function AppPreview() {
+  const rows = [
+    { service: "Robot Radio", item: "Morning sports update", status: "Delivered", tone: "success" },
+    { service: "Robot Radio", item: "Local news, 7:00 AM", status: "Delivered", tone: "success" },
+    { service: "Easy Traffic", item: "Spring promo insertion order", status: "Accepted", tone: "success" },
+    { service: "Easy Traffic", item: "Tomorrow's log", status: "Scheduled", tone: "info" },
+    { service: "Easy Stream", item: "Station stream", status: "Live", tone: "success", pulse: true },
+  ];
+  return (
+    <Card className="site-preview" aria-label="Example of a station's day in Flash Networks">
+      <CardHeader title="Today at your station" description="Content, orders and stream in one place." headingLevel={2} />
+      <ul className="site-preview__list">
+        {rows.map((r) => (
+          <li key={r.item} className="site-preview__row">
+            <span className="site-preview__text">
+              <span className="site-preview__item">{r.item}</span>
+              <span className="site-preview__service">{r.service}</span>
+            </span>
+            <StatusBadge tone={r.tone} pulse={r.pulse}>
+              {r.status}
+            </StatusBadge>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function ServiceCards({ list, base }) {
+  return (
+    <ul className="fl-mk-product-cards site-services">
+      {list.map((s) => (
+        <li key={s.id} className="fl-mk-product-card" data-product={s.product ?? "other"}>
+          <Icon name={s.id} />
+          <p className="fl-mk-product__name">
+            <span className="fl-mk-product__label">{s.name}</span>
+          </p>
+          <h3 className="fl-mk-product-card__title">{s.tagline}</h3>
+          <p className="fl-mk-product-card__description">{s.summary}</p>
+          <ArrowLink href={`${base}${s.id}/`}>Explore {s.name}</ArrowLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Chrome({ base, current, isHome = false, children }) {
   return (
     <>
@@ -139,21 +209,10 @@ function Home() {
     <Chrome base="" isHome>
       <Hero
         eyebrow={hero.eyebrow}
-        title={
-          <>
-            Local radio, made <Highlight>easy.</Highlight>
-          </>
-        }
+        title={hero.title}
         lede={hero.lede}
         align="start"
-        overlay={0.72}
-        image={{
-          src: "assets/img/bg-hero-2000.jpg",
-          srcSet: "assets/img/bg-hero-1000.jpg 1000w, assets/img/bg-hero-2000.jpg 2000w",
-          sizes: "100vw",
-          width: 2000,
-          height: 1333,
-        }}
+        media={<AppPreview />}
         actions={
           <>
             <a className={buttonClasses({ variant: "primary", size: "lg" })} href="contact/">
@@ -166,21 +225,17 @@ function Home() {
         }
       />
       <MarketingSection id="services" eyebrow="Services" title="Three tools that run the work behind the mic." intro="Built by the team that has produced local content for radio since 2002, and used every day to run our own networks.">
-        <ul className="fl-mk-product-cards site-services">
-          {services.map((s) => (
-            <li key={s.id} className="fl-mk-product-card" data-product={s.product ?? "other"}>
-              <p className="fl-mk-product__name">
-                <span className="fl-mk-product__rule" aria-hidden="true" />
-                <span className="fl-mk-product__label">{s.name}</span>
-              </p>
-              <h3 className="fl-mk-product-card__title">{s.tagline}</h3>
-              <p className="fl-mk-product-card__description">{s.summary}</p>
-              <ArrowLink href={`${s.id}/`}>Explore {s.name}</ArrowLink>
-            </li>
-          ))}
-        </ul>
+        <ServiceCards list={services} base="" />
       </MarketingSection>
-      <StatBand stats={stats} tone="sunken" label="Flash Networks by the numbers" />
+      <section className="fl-mk-band fl-mk-band--default site-stats" aria-label="Flash Networks by the numbers">
+        <div className="fl-mk-band__inner">
+          <StatGroup>
+              {stats.map((st) => (
+                <Stat key={st.label} label={st.label} value={`${st.value}${st.suffix ?? ""}`} hint={st.hint} />
+              ))}
+          </StatGroup>
+        </div>
+      </section>
       <MarketingSection id="networks" eyebrow="The networks" title="Customized local news, sports and weather." intro="Flash Networks deliver customized local news, sports, and weather to media companies across the country.">
         <ProductShowcase products={networks} />
       </MarketingSection>
@@ -218,30 +273,7 @@ function ServicePage({ service }) {
         <FeatureGrid features={service.features} columns={service.features.length === 4 ? 2 : 3} />
       </MarketingSection>
       <MarketingSection eyebrow="More from Flash Networks" title="Works with the rest of your station.">
-        <ul className="fl-mk-product-cards site-services">
-          {services
-            .filter((s) => s.id !== service.id)
-            .map((s) => (
-              <li key={s.id} className="fl-mk-product-card" data-product={s.product ?? "other"}>
-                <p className="fl-mk-product__name">
-                  <span className="fl-mk-product__rule" aria-hidden="true" />
-                  <span className="fl-mk-product__label">{s.name}</span>
-                </p>
-                <h3 className="fl-mk-product-card__title">{s.tagline}</h3>
-                <p className="fl-mk-product-card__description">{s.summary}</p>
-                <ArrowLink href={`${base}${s.id}/`}>Explore {s.name}</ArrowLink>
-              </li>
-            ))}
-          <li className="fl-mk-product-card" data-product="other">
-            <p className="fl-mk-product__name">
-              <span className="fl-mk-product__rule" aria-hidden="true" />
-              <span className="fl-mk-product__label">The Flash networks</span>
-            </p>
-            <h3 className="fl-mk-product-card__title">Local news, sports and weather.</h3>
-            <p className="fl-mk-product-card__description">Customized updates for your station from The News Flash, The Sports Flash and The Weather Flash.</p>
-            <ArrowLink href={`${base}#networks`}>See the networks</ArrowLink>
-          </li>
-        </ul>
+        <ServiceCards list={services.filter((s) => s.id !== service.id)} base={base} />
       </MarketingSection>
       <ClosingCta base={base} title={`Ready to try ${service.name}?`} label={service.cta} />
     </Chrome>

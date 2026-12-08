@@ -24,8 +24,8 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "Serving 850+ affiliate stations since 2002",
-  title: "Local radio, made easy.",
+  eyebrow: "Trusted by 850+ affiliate stations since 2002",
+  title: "Run your station the easy way.",
   lede: "Robot Radio, Easy Traffic and Easy Stream run the work behind the mic, and our networks deliver customized local news, sports and weather to media companies across the country.",
 };
 
@@ -126,10 +126,10 @@ export const networks = [
 ];
 
 export const stats = [
-  { value: 850, suffix: "+", label: "Sports affiliates" },
-  { value: 200, suffix: "+", label: "News and weather stations" },
-  { value: 2002, format: "plain", label: "Serving radio since" },
-  { value: "24/7", label: "Local coverage" },
+  { value: 850, suffix: "+", label: "Sports affiliates", hint: "The Sports Flash" },
+  { value: 200, suffix: "+", label: "News and weather stations", hint: "Across the country" },
+  { value: 2002, label: "Serving radio since", hint: "Over two decades" },
+  { value: "24/7", label: "Local coverage", hint: "News, sports and weather" },
 ];
 
 export const pillars = [
