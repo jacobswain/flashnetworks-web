@@ -311,4 +311,5 @@ body { background: var(--fl-canvas); color: var(--fl-text-primary); }
   .js .site-hero .site-preview__row:nth-child(4) { animation-delay: 390ms; }
   .js .site-hero .site-preview__row:nth-child(5) { animation-delay: 470ms; }
 }
+@media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; } }
 @keyframes site-row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

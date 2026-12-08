@@ -57,6 +57,10 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     reveal.forEach(function (el) { io.observe(el); });
+    // Safety net: if the observer never reports (a paused or headless view), show everything.
+    setTimeout(function () {
+      if (!document.querySelector("[data-reveal].is-in")) reveal.forEach(function (el) { el.classList.add("is-in"); });
+    }, 2500);
   } else {
     reveal.forEach(function (el) { el.classList.add("is-in"); });
   }
