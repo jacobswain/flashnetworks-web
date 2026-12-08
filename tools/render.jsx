@@ -26,6 +26,7 @@ import {
   StatGroup,
   StatusBadge,
 } from "@flashnetworks/design-system";
+import { WORDMARK_VIEWBOX, WORDMARK_TRANSFORM, WORDMARK_D } from "./wordmark.mjs";
 import { site, hero, services, networks, stats, pillars, cta, contact } from "./content.mjs";
 
 const year = new Date().getFullYear();
@@ -36,8 +37,32 @@ function links(base, isHome) {
     .map((l) => ({ label: l.label, href: l.href.startsWith("#") ? l.href : base + l.href }));
 }
 
-function Logo({ base }) {
-  return <img src={`${base}assets/img/logo.png`} alt="The Flash Networks" width="1600" height="800" className="site-logo" />;
+// The vector wordmark from the affiliate portal, colored by CSS (ink on light, khaki on the dark shell).
+function Logo({ label = "The Flash Networks" }) {
+  return (
+    <svg viewBox={WORDMARK_VIEWBOX} className="site-logo" role="img" aria-label={label} focusable="false">
+      <path fill="currentColor" transform={WORDMARK_TRANSFORM} d={WORDMARK_D} />
+    </svg>
+  );
+}
+
+// Concentric "broadcast" rings from the affiliate portal's sign-in panel.
+function Rings({ className }) {
+  return (
+    <svg viewBox="0 0 400 400" className={className} aria-hidden="true" focusable="false" fill="none">
+      {[
+        [60, 2, 0.16],
+        [110, 1.25, 0.14],
+        [160, 1.25, 0.12],
+        [210, 1.25, 0.1],
+        [260, 1.25, 0.08],
+        [310, 1.25, 0.06],
+      ].map(([r, w, o]) => (
+        <circle key={r} cx="400" cy="400" r={r} stroke="currentColor" strokeWidth={w} strokeOpacity={o} />
+      ))}
+      <circle cx="400" cy="400" r="18" fill="currentColor" fillOpacity="0.18" />
+    </svg>
+  );
 }
 
 function ArrowLink({ href, children }) {
@@ -61,7 +86,7 @@ function MenuTemplate({ base, current, isHome }) {
       <div className="fl-mk-menu__inner">
         <div className="fl-mk-menu__head">
           <span className="fl-mk-menu__logo" aria-hidden="true">
-            <Logo base={base} />
+            <Logo />
           </span>
           <button type="button" className="fl-mk-header__toggle" aria-label="Close menu" data-menu-close="">
             <svg className="fl-mk-header__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -161,7 +186,7 @@ function Chrome({ base, current, isHome = false, children }) {
   return (
     <>
       <MarketingHeader
-        logo={<Logo base={base} />}
+        logo={<Logo />}
         brandHref={base || "./"}
         links={links(base, isHome)}
         currentHref={current ? base + current : undefined}
@@ -175,7 +200,9 @@ function Chrome({ base, current, isHome = false, children }) {
       <MenuTemplate base={base} current={current} isHome={isHome} />
       <main id="main">{children}</main>
       <SiteFooter
-        logo={<Logo base={base} />}
+        tone="inverse"
+        className="site-footer"
+        logo={<Logo />}
         blurb={site.legalEntity}
         columns={[
           { title: "Services", links: services.map((s) => ({ label: s.name, href: `${base}${s.id}/` })) },
@@ -192,6 +219,8 @@ function ClosingCta({ base, title = cta.title, description = cta.description, la
   return (
     <CtaBand
       tone="inverse"
+      className="site-cta"
+      eyebrow={<Rings className="site-rings" />}
       title={title}
       description={description}
       actions={

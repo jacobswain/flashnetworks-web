@@ -21,6 +21,7 @@ The HTML is generated from the design system's React marketing components (`Mark
 - **Layout:** `tools/render.jsx`.
 - **Design system CSS:** `assets/css/flash-<version>.css`, vendored from the design system's `dist/static/flash.css`. Don't edit it; rebuild instead.
 - **Site CSS:** `assets/css/site.css`, a few layout rules using only `--fl-*` tokens.
+- **Wordmark:** `tools/wordmark.mjs`, the vector logo from the affiliate portal, inlined so CSS can color it.
 - **Behavior:** `assets/js/site.js`: header scroll state, the mobile menu dialog, the contact form's mailto hand-off.
 
 ## Rebuild after editing

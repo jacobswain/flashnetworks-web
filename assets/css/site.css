@@ -1,10 +1,11 @@
 /* Site-specific layout on top of the Flash design system (assets/css/flash-*.css).
    Only var(--fl-*) tokens here: no hex values, so flash-token-guard stays green. */
 
-/* The khaki wordmark with its tagline is 2:1; size it by height. */
-.site-logo { display: block; height: 3rem; width: auto; }
-.fl-mk-footer__logo .site-logo { height: 4rem; }
-.fl-mk-menu__logo .site-logo { height: 2.5rem; }
+/* The vector wordmark (from the affiliate portal). Brand khaki on light, shell khaki on dark. */
+.site-logo { display: block; height: 2.25rem; width: auto; color: var(--fl-text-brand); }
+.fl-mk-menu__logo .site-logo { height: 2rem; }
+.fl-mk-inverse .site-logo { color: var(--fl-shell-indicator); }
+.site-footer .site-logo { height: 3.5rem; }
 
 /* Service cards on the home page and the cross-links on service pages. */
 .site-services { margin-top: var(--fl-space-10); }
@@ -108,8 +109,9 @@ body { background: var(--fl-canvas); }
   max-width: var(--fl-content-max);
 }
 
-/* Footer on the canvas, hairline above. */
-.fl-mk-footer { background: var(--fl-canvas); border-top: 1px solid var(--fl-border); }
+/* Footer: the dark shell with the khaki indicator bar on top, like the portal's sign-in panel. */
+.site-footer { position: relative; border-top: 0; }
+.site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--fl-space-1); background: var(--fl-shell-indicator); }
 
 /* Contact: the form in a card. */
 .fl-mk-contact-block__form {
@@ -138,3 +140,12 @@ body { background: var(--fl-canvas); }
 /* Accents stay neutral, like the apps: ink arrows and current-page marker instead of Flash red. */
 .fl-mk-textlink__icon { color: var(--fl-text-secondary); }
 .fl-mk-header__link[aria-current]::after { background: var(--fl-text-primary); }
+
+/* Closing card: portal sign-in panel details (khaki bar, broadcast rings). */
+.site-cta > .fl-mk-band__inner { position: relative; isolation: isolate; overflow: hidden; }
+.site-cta > .fl-mk-band__inner::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--fl-space-1); background: var(--fl-shell-indicator); }
+.site-cta .fl-mk-eyebrow { margin: 0; }
+.site-rings {
+  position: absolute; z-index: -1; right: calc(var(--fl-space-16) * -1); bottom: calc(var(--fl-space-16) * -1);
+  width: 24rem; height: 24rem; color: var(--fl-shell-fg); pointer-events: none;
+}
