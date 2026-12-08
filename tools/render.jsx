@@ -118,7 +118,7 @@ function Section({ id, label, title, lede, children, className = "" }) {
 // The dark shell band from the portal: khaki bar, rings, light text.
 function ShellHero({ label, title, lede, actions, aside }) {
   return (
-    <section className="site-hero fl-mk-inverse" aria-labelledby="page-title">
+    <section className="site-hero" aria-labelledby="page-title">
       <div className="site-bar" aria-hidden="true" />
       <Rings />
       <div className="site-container site-hero__grid">
@@ -240,7 +240,7 @@ function StatStrip() {
 // The portal's sign-in panel, as a picture of the portal.
 function PortalPanel() {
   return (
-    <div className="site-portal-panel fl-mk-inverse" aria-hidden="true">
+    <div className="site-portal-panel" aria-hidden="true">
       <div className="site-bar" />
       <Rings />
       <Logo className="site-portal-panel__logo" />
@@ -343,7 +343,6 @@ function Chrome({ base, current, isHome = false, children }) {
       <MenuTemplate base={base} current={current} isHome={isHome} />
       <main id="main">{children}</main>
       <SiteFooter
-        tone="inverse"
         className="site-footer"
         logo={<Logo />}
         blurb={site.legalEntity}

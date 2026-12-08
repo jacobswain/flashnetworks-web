@@ -58,7 +58,13 @@ for (const page of pages) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${page.notFound ? `<base href="${esc(base)}">\n  <meta name="robots" content="noindex">\n  ` : ""}<title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}">
-  ${canonical ? `<link rel="canonical" href="${canonical}">\n  ` : ""}<link rel="icon" type="image/x-icon" href="${up}favicon.ico">
+  ${canonical ? `<link rel="canonical" href="${canonical}">\n  ` : ""}<link rel="icon" href="${up}favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="${up}assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="${up}assets/img/favicon-16.png">
+  <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+  <link rel="manifest" href="${up}site.webmanifest">
+  <meta name="theme-color" content="#f6f5f3">
   <meta property="og:site_name" content="The Flash Networks">
   <meta property="og:title" content="${esc(page.title)}">
   <meta property="og:description" content="${esc(page.description)}">
