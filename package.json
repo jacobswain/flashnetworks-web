@@ -1,0 +1,14 @@
+{
+  "name": "flashnetworks-web",
+  "private": true,
+  "type": "module",
+  "description": "www.flashnetworks.net on the Flash design system, served by GitHub Pages.",
+  "scripts": {
+    "build": "node tools/build.mjs ../flash-design-system --base=/flashnetworks-web/",
+    "build:domain": "node tools/build.mjs ../flash-design-system --base=/",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

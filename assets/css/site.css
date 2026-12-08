@@ -1,0 +1,20 @@
+/* Site-specific layout on top of the Flash design system (assets/css/flash-*.css).
+   Only var(--fl-*) tokens here: no hex values, so flash-token-guard stays green. */
+
+/* The khaki wordmark with its tagline is 2:1; size it by height. */
+.site-logo { display: block; height: 3rem; width: auto; }
+.fl-mk-footer__logo .site-logo { height: 4rem; }
+.fl-mk-menu__logo .site-logo { height: 2.5rem; }
+
+/* Service cards on the home page and the cross-links on service pages. */
+.site-services { margin-top: var(--fl-space-10); }
+.site-services .fl-mk-product-card { display: flex; flex-direction: column; gap: var(--fl-space-3); }
+.site-services .fl-mk-textlink { margin-top: auto; padding-top: var(--fl-space-2); }
+
+/* Product logo beside a service-page hero. */
+.site-service-logo { display: block; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; }
+
+.site-actions { display: flex; flex-wrap: wrap; gap: var(--fl-space-3); margin-top: var(--fl-space-8); }
+
+.contact-form__note { margin-top: var(--fl-space-4); }
+.fl-mk-contact-block__media img { display: block; width: 100%; height: auto; border-radius: var(--fl-radius-lg); }
