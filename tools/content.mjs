@@ -72,18 +72,17 @@ export const services = [
   {
     id: "easy-stream",
     name: "Easy Stream",
-    tagline: "Your station, streaming everywhere.",
+    tagline: "Your stream, automated. Your spots, on time.",
     summary:
-      "Streaming for local stations, set up and run by Flash Networks, so your listeners can find you on any device.",
-    lede: "Easy Stream puts your station online without a project. We set up your stream, keep it running, and give you one place to see how it's doing.",
+      "Stream automation for radio stations. Easy Stream runs your online stream and inserts your spots automatically, so every commercial airs where it should.",
+    lede: "Easy Stream automates your station's online stream, from playout to commercial insertion. Spots run on schedule without anyone at the board.",
     features: [
-      { title: "Set up for you", description: "We configure your stream and players, so you're live without hiring an engineer." },
-      { title: "Every device", description: "Listeners tune in on the web, on phones and on smart speakers." },
-      { title: "Sounds like your station", description: "Your branding and your programming, the same as on air." },
-      { title: "Kept running", description: "We monitor the stream and fix problems before your listeners notice." },
+      { title: "Automated stream playout", description: "Your stream runs around the clock without someone watching it." },
+      { title: "Automatic spot insertion", description: "Commercials and other spots drop into your stream on schedule, every break." },
+      { title: "Every kind of spot", description: "Commercials, promos and station IDs run in the right place without manual cues." },
+      { title: "Set up and supported by us", description: "We configure Easy Stream for your station and help when you need it." },
     ],
     cta: "Ask about Easy Stream",
-    draft: true,
   },
 ];
 
@@ -94,19 +93,18 @@ export const networks = [
     product: "news",
     name: "The News Flash",
     title: "Your town. Your stories.",
-    summary: "Quality local news from anchors who focus on one thing: stories that impact the lives of your listeners, not politics.",
+    summary: "Local stories that impact the lives of your listeners, not politics, from anchors focused on your town.",
     description:
       "“The News Flash” delivers quality local news to our media partners. Our anchors focus on one thing: “Your town. Your stories.” Local stories that impact the lives of your listeners, not politics. We keep your community informed on the events that impact their lives. “The News Flash” reinforces our commitment to local content.",
-    logo: { src: "assets/img/newsflash.png", alt: "The News Flash Radio Network", width: 1200, height: 1200 },
+    logo: { src: "assets/img/newsflash-card.png", alt: "The News Flash Radio Network", width: 1100, height: 815 },
     action: { href: "contact/", label: "Add The News Flash" },
   },
   {
     id: "sports",
     product: "sports",
     name: "The Sports Flash",
-    since: "Est. 2002",
     title: "Your teams. Your scores.",
-    summary: "Customized local sports reports since 2002, high school sports included. Built for every format, with your branding and music beds.",
+    summary: "Customized local sports reports since 2002, high school sports included, in your station\u2019s own sound.",
     description:
       "Since 2002, “The Sports Flash” has delivered customized, local sports reports for media companies across the country, focusing on one thing: “Your teams. Your scores.” We drill down for the content that matters most to your listeners. Yes! That includes high school sports.",
     bullets: [
@@ -114,7 +112,7 @@ export const networks = [
       "Fully integrated into your station, using your station branding and music beds",
       "We'll even cross-promote your play-by-play broadcasts",
     ],
-    logo: { src: "assets/img/sportsflash.png", alt: "The Sports Flash Radio Network", width: 1200, height: 1200 },
+    logo: { src: "assets/img/sportsflash-card.png", alt: "The Sports Flash Radio Network", width: 1100, height: 815 },
     action: { href: "contact/", label: "Add The Sports Flash" },
   },
   {
@@ -122,10 +120,10 @@ export const networks = [
     product: "weather",
     name: "The Weather Flash",
     title: "Your town. Your weather.",
-    summary: "24/7/365 local weather with hourly updates on current conditions, temperature, watches and warnings.",
+    summary: "Hourly local updates, 24/7/365, with current conditions, temperature, watches and warnings.",
     description:
       "There's nothing more local than the weather, impacting audiences all day, every day. That's why “The Weather Flash” delivers 24/7/365 content with hourly updates that include current conditions, temperature, watches, and warnings. We keep audiences informed when conditions change.",
-    logo: { src: "assets/img/weatherflash.png", alt: "The Weather Flash Radio Network", width: 1200, height: 1200 },
+    logo: { src: "assets/img/weatherflash-card.png", alt: "The Weather Flash Radio Network", width: 1100, height: 815 },
     action: { href: "contact/", label: "Add The Weather Flash" },
   },
 ];

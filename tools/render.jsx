@@ -149,7 +149,7 @@ function AppPreview() {
     { service: "robot-radio", item: "Local news, 7:00 AM ET", status: "Delivered", tone: "success" },
     { service: "easy-traffic", item: "Spring promo order", status: "Accepted", tone: "success" },
     { service: "easy-traffic", item: "Tomorrow's log", status: "Scheduled", tone: "info" },
-    { service: "easy-stream", item: "Station stream", status: "Live", tone: "success" },
+    { service: "easy-stream", item: "Spot break, 8:20 AM ET", status: "Inserted", tone: "success" },
   ];
   return (
     <Card className="site-preview" aria-label="Example: a station's day with Flash Networks">

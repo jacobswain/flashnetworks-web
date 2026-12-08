@@ -153,8 +153,8 @@ body { background: var(--fl-canvas); color: var(--fl-text-primary); }
 
 /* Network cards: logo on a sunken tile, then the text. */
 .site-card--network { padding: 0; overflow: hidden; }
-.site-card__media { display: flex; align-items: center; justify-content: center; height: 13rem; background: var(--fl-surface-sunken); border-bottom: 1px solid var(--fl-border-subtle); }
-.site-card__media img { width: auto; height: 10rem; }
+.site-card__media { display: flex; align-items: center; justify-content: center; height: 12rem; background: var(--fl-surface-sunken); border-bottom: 1px solid var(--fl-border-subtle); }
+.site-card__media img { width: auto; height: 7.5rem; }
 .site-card__body { display: flex; flex-direction: column; flex: 1; padding: var(--site-card-pad); }
 .site-card__body .site-card__label { margin-top: 0; }
 
