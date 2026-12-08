@@ -1,82 +1,146 @@
-/* Site-specific layout on top of the Flash design system (assets/css/flash-*.css).
-   Only var(--fl-*) tokens here: no hex values, so flash-token-guard stays green. */
+/* Site layer on top of the Flash design system (assets/css/flash-*.css).
+   Tokens only (var(--fl-*)), no hex values, so flash-token-guard stays green.
 
-/* The vector wordmark (from the affiliate portal). Brand khaki on light, shell khaki on dark. */
-.site-logo { display: block; height: 2.25rem; width: auto; color: var(--fl-text-brand); }
-.fl-mk-menu__logo .site-logo { height: 2rem; }
-.fl-mk-inverse .site-logo { color: var(--fl-shell-indicator); }
-.site-footer .site-logo { height: 3.5rem; }
+   The system: one container (1200px), one section rhythm (96px desktop, 64px phone), one intro
+   pattern (label, title, lede), one card (white, 1px border, 16px radius, card shadow, 28px padding),
+   and one dark surface (the ink shell with the khaki bar, from the affiliate portal). */
 
-/* Service cards on the home page and the cross-links on service pages. */
-.site-services { margin-top: var(--fl-space-10); }
-.site-services .fl-mk-product-card { display: flex; flex-direction: column; gap: var(--fl-space-3); }
-.site-services .fl-mk-textlink { margin-top: auto; padding-top: var(--fl-space-2); }
+:root {
+  --site-max: calc(var(--fl-content-max) - var(--fl-space-20));
+  --site-gutter: var(--fl-space-5);
+  --site-section: var(--fl-space-16);
+  --site-card-pad: var(--fl-space-6);
+}
+@media (min-width: 768px) {
+  :root { --site-gutter: var(--fl-page-gutter); --site-section: var(--fl-space-24); --site-card-pad: calc(var(--fl-space-6) + var(--fl-space-1)); }
+}
 
-/* Product logo beside a service-page hero. */
-.site-service-logo { display: block; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; }
+body { background: var(--fl-canvas); color: var(--fl-text-primary); }
+
+.site-container { width: 100%; max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-gutter); box-sizing: border-box; }
+.site-container > :first-child { margin-top: 0; }
+
+/* ------------------------------------------------------------ type */
+
+.site-h1, .site-h2, .site-h3 { margin: 0; font-family: var(--fl-font-display); font-weight: var(--fl-font-weight-semibold); text-wrap: balance; }
+.site-h1 { font-size: clamp(var(--fl-font-size-5xl), 2rem + 2.2vw, calc(var(--fl-font-size-7xl) - var(--fl-space-2))); line-height: 1.06; letter-spacing: -0.03em; }
+.site-h2 { font-size: clamp(var(--fl-font-size-4xl), 1.4rem + 1vw, var(--fl-font-size-5xl)); line-height: 1.12; letter-spacing: -0.025em; }
+.site-h3 { font-size: var(--fl-font-size-2xl); line-height: 1.3; letter-spacing: -0.015em; }
+
+.site-label {
+  margin: 0 0 var(--fl-space-3);
+  font-size: var(--fl-font-size-md); font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-brand);
+}
+.site-lede { margin: var(--fl-space-4) 0 0; max-width: 40rem; font-size: var(--fl-font-size-xl); line-height: 1.6; color: var(--fl-text-secondary); text-wrap: pretty; }
+
+.site-link {
+  display: inline-flex; align-items: center; gap: var(--fl-space-1-5);
+  font-size: var(--fl-font-size-md); font-weight: var(--fl-font-weight-semibold);
+  color: var(--fl-text-primary); text-decoration: none;
+}
+.site-link__icon { width: 1rem; height: 1rem; color: var(--fl-text-tertiary); transition: transform var(--fl-duration-fast) var(--fl-ease-out); }
+.site-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-link:hover .site-link__icon { transform: translateX(2px); color: var(--fl-text-primary); }
 
 .site-actions { display: flex; flex-wrap: wrap; gap: var(--fl-space-3); margin-top: var(--fl-space-8); }
 
-.contact-form__note { margin-top: var(--fl-space-4); }
-.fl-mk-contact-block__media img { display: block; width: 100%; height: auto; border-radius: var(--fl-radius-lg); }
+/* ------------------------------------------------------------ header */
 
-/* ======================================================================
-   App feel. The marketing components tuned toward the product UI (Easy
-   Traffic, the design-system docs): canvas background with white cards,
-   hairline borders and soft shadows, semibold titles at app sizes, and
-   no Flash-red accents. Tokens only.
-   ====================================================================== */
-body { background: var(--fl-canvas); }
-
-/* Bands sit on the canvas; content lives in cards. */
-.fl-mk-band--default, .fl-mk-band--sunken { --_mk-band-bg: var(--fl-canvas); border-top: 0; }
-.fl-mk-band { padding-block: clamp(var(--fl-space-10), 6vw, var(--fl-space-20)); }
-.fl-mk-hero { background: var(--fl-canvas); }
-.fl-mk-hero__inner { padding-block: clamp(var(--fl-space-12), 7vw, var(--fl-space-24)) clamp(var(--fl-space-6), 3vw, var(--fl-space-10)); }
-
-/* Type: semibold, tight, app-sized. */
-.fl-mk-hero__title {
-  font-weight: var(--fl-font-weight-semibold);
-  font-size: clamp(var(--fl-font-size-4xl), 1rem + 3.2vw, var(--fl-font-size-6xl));
-  line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance;
+.site-logo { display: block; height: 2rem; width: auto; color: var(--fl-text-brand); }
+.fl-mk-header__brand { display: inline-flex; }
+.fl-mk-header__inner { max-width: var(--site-max); padding-inline: var(--site-gutter); }
+.fl-mk-header__links { gap: var(--fl-space-6); }
+.fl-mk-header__link { font-size: var(--fl-font-size-md); }
+.fl-mk-header__link[aria-current]::after { background: var(--fl-text-primary); }
+.site-header-actions { display: flex; align-items: center; gap: var(--fl-space-2); }
+/* Six links and two buttons need room: below 1100px the menu button takes over. */
+@media (max-width: 1099px) {
+  .fl-mk-header__nav, .fl-mk-header__cta { display: none !important; }
+  .fl-mk-header__inner > .fl-mk-header__toggle { display: inline-flex !important; margin-inline-start: auto; }
 }
-.fl-mk-hero__lede, .fl-mk-intro__text { font-size: var(--fl-font-size-lg); }
-.fl-mk-intro__title, .fl-mk-cta__title {
-  font-weight: var(--fl-font-weight-semibold);
-  font-size: clamp(var(--fl-font-size-2xl), 1rem + 1.4vw, var(--fl-font-size-4xl));
-  line-height: 1.15; letter-spacing: -0.02em;
+.fl-mk-menu__logo .site-logo { height: 1.75rem; }
+.site-menu-cta { display: grid; gap: var(--fl-space-3); }
+.site-menu-cta .fl-btn { width: 100%; }
+
+/* ------------------------------------------------------------ dark shell (portal) */
+
+.site-hero, .site-portal-panel { position: relative; isolation: isolate; overflow: hidden; background: var(--fl-shell-bg); color: var(--fl-shell-fg); }
+.site-bar { position: absolute; inset: 0 0 auto; height: var(--fl-space-1); background: var(--fl-shell-indicator); }
+.site-rings { position: absolute; z-index: -1; right: calc(var(--fl-space-20) * -1); bottom: calc(var(--fl-space-20) * -1); width: 30rem; height: 30rem; color: var(--fl-shell-fg); pointer-events: none; }
+
+.site-hero__grid {
+  display: grid; gap: var(--fl-space-12); align-items: center;
+  padding-block: var(--fl-space-16) var(--fl-space-16);
 }
-.fl-mk-product__title {
-  font-weight: var(--fl-font-weight-semibold);
-  font-size: clamp(var(--fl-font-size-2xl), 1rem + 1.2vw, var(--fl-font-size-4xl));
-  line-height: 1.15; letter-spacing: -0.02em;
+@media (min-width: 1024px) {
+  .site-hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--fl-space-16); padding-block: var(--fl-space-24); }
 }
-.fl-mk-product-card__title, .fl-mk-feature__title { font-weight: var(--fl-font-weight-semibold); letter-spacing: -0.01em; }
+.site-hero .site-h1 { color: var(--fl-palette-ink-0); max-width: 15ch; }
+.site-hero__lede { margin: var(--fl-space-6) 0 0; max-width: 34rem; font-size: var(--fl-font-size-xl); line-height: 1.6; color: var(--fl-shell-fg-muted); text-wrap: pretty; }
+.site-hero .fl-btn--secondary { border-color: var(--fl-shell-border); background: var(--fl-shell-item-hover); }
 
-/* Labels: quiet, no red rule. */
-.fl-mk-eyebrow__mark, .fl-mk-product__rule { display: none; }
-.fl-mk-eyebrow--pill { background: var(--fl-surface); box-shadow: var(--fl-shadow-xs); }
-.fl-mk-eyebrow--rule, .fl-mk-eyebrow--plain { color: var(--fl-text-tertiary); }
+.site-shell-label {
+  display: flex; align-items: center; gap: var(--fl-space-3);
+  margin: 0 0 var(--fl-space-5);
+  font-size: var(--fl-font-size-xs); font-weight: var(--fl-font-weight-medium); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--fl-shell-fg-muted);
+}
+.site-shell-label__rule { width: var(--fl-space-6); height: 1px; background: currentColor; }
 
-/* Cards: hairline border plus the card shadow, lifting on hover where interactive. */
-.fl-mk-product-card, .fl-mk-feature, .fl-card { box-shadow: var(--fl-shadow-card); }
-.fl-mk-product-card { transition: box-shadow var(--fl-duration-fast) ease-out, transform var(--fl-duration-fast) ease-out; }
-.fl-mk-product-card:hover { box-shadow: var(--fl-shadow-card-hover); }
-.fl-mk-feature__num { font-size: var(--fl-font-size-2xl); font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-tertiary); }
+/* Hero preview: a white app card floating on the shell. */
+.site-preview { width: 100%; max-width: 28rem; justify-self: end; box-shadow: var(--fl-shadow-popover); border-radius: var(--fl-radius-xl); overflow: hidden; }
+.site-hero__aside { display: flex; justify-content: center; }
+@media (min-width: 1024px) { .site-hero__aside { justify-content: flex-end; } }
+.site-preview__list { margin: 0; padding: 0; list-style: none; }
+.site-preview__row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fl-space-3);
+  padding: var(--fl-space-3) var(--fl-space-5); border-top: 1px solid var(--fl-border-subtle);
+}
+.site-preview__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--fl-space-8); height: var(--fl-space-8);
+  border: 1px solid var(--fl-border); border-radius: var(--fl-radius-md); background: var(--fl-surface-sunken); color: var(--fl-text-secondary);
+}
+.site-preview__icon svg { width: 1rem; height: 1rem; }
+.site-preview__text { display: flex; flex-direction: column; min-width: 0; }
+.site-preview__item { font-size: var(--fl-font-size-md); font-weight: var(--fl-font-weight-medium); color: var(--fl-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-preview__service { font-size: var(--fl-font-size-xs); color: var(--fl-text-tertiary); }
 
-/* Networks: each product row is a card. */
-.fl-mk-products { display: grid; gap: var(--fl-space-4); }
-.fl-mk-products > .fl-mk-product,
-.fl-mk-products > .fl-mk-product:first-child,
-.fl-mk-products > .fl-mk-product:last-child {
-  padding: clamp(var(--fl-space-6), 4vw, var(--fl-space-12));
+/* Service-page hero: the product's mark on a white card. */
+.site-logo-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--fl-space-3);
+  width: 100%; max-width: 26rem; aspect-ratio: 4 / 3; padding: var(--fl-space-10); box-sizing: border-box;
+  background: var(--fl-surface); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-popover);
+}
+.site-logo-card img { width: 100%; height: auto; }
+.site-logo-card__name { font-family: var(--fl-font-display); font-size: var(--fl-font-size-4xl); font-weight: var(--fl-font-weight-semibold); letter-spacing: -0.02em; color: var(--fl-text-primary); }
+.site-logo-card__by { font-size: var(--fl-font-size-md); color: var(--fl-text-tertiary); }
+
+/* ------------------------------------------------------------ sections */
+
+.site-section { padding-block: var(--site-section); }
+.site-section + .site-section { padding-top: 0; }
+.site-intro { margin-bottom: var(--fl-space-10); max-width: 46rem; }
+
+/* ------------------------------------------------------------ cards */
+
+.site-grid { display: grid; gap: var(--fl-space-5); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .site-grid--2, .site-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .site-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.site-card {
+  display: flex; flex-direction: column;
+  padding: var(--site-card-pad);
   background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl);
   box-shadow: var(--fl-shadow-card);
+  transition: box-shadow var(--fl-duration-fast) var(--fl-ease-out), border-color var(--fl-duration-fast) var(--fl-ease-out);
 }
-.fl-mk-products > .fl-mk-product + .fl-mk-product { border-top: 1px solid var(--fl-border); }
-.fl-mk-product__media img { width: clamp(9rem, 20vw, 13rem); }
+.site-card:hover { box-shadow: var(--fl-shadow-card-hover); border-color: var(--fl-border-strong); }
+.site-card__label { display: flex; align-items: baseline; gap: var(--fl-space-2); margin: var(--fl-space-5) 0 var(--fl-space-2); font-size: var(--fl-font-size-md); font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-brand); }
+.site-card__since { font-weight: var(--fl-font-weight-regular); color: var(--fl-text-tertiary); }
+.site-card__text { margin: var(--fl-space-3) 0 var(--fl-space-6); font-size: var(--fl-font-size-lg); line-height: 1.6; color: var(--fl-text-secondary); }
+.site-card .site-link { margin-top: auto; }
 
-/* Icon tile on service cards, like the app's stat cards. */
 .site-icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: var(--fl-space-10); height: var(--fl-space-10);
@@ -84,68 +148,109 @@ body { background: var(--fl-canvas); }
   background: var(--fl-surface-sunken); color: var(--fl-text-primary);
 }
 .site-icon svg { width: 1.25rem; height: 1.25rem; }
-.site-services .fl-mk-product__name { margin: var(--fl-space-2) 0 0; }
+.site-icon--lg { width: var(--fl-space-16); height: var(--fl-space-16); border-radius: var(--fl-radius-lg); }
+.site-icon--lg svg { width: 2rem; height: 2rem; }
 
-/* Hero preview card. */
-.site-preview { width: 100%; max-width: 30rem; margin-inline: auto; text-align: start; }
-.site-preview__list { margin: 0; padding: 0; list-style: none; }
-.site-preview__row {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--fl-space-4);
-  padding: var(--fl-space-3) var(--fl-space-5);
-  border-top: 1px solid var(--fl-border-subtle);
+/* Network cards: logo on a sunken tile, then the text. */
+.site-card--network { padding: 0; overflow: hidden; }
+.site-card__media { display: flex; align-items: center; justify-content: center; height: 13rem; background: var(--fl-surface-sunken); border-bottom: 1px solid var(--fl-border-subtle); }
+.site-card__media img { width: auto; height: 10rem; }
+.site-card__body { display: flex; flex-direction: column; flex: 1; padding: var(--site-card-pad); }
+.site-card__body .site-card__label { margin-top: 0; }
+
+/* Stats: one card, four cells divided by hairlines (Easy Traffic's overview). */
+.site-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--fl-space-5); padding: 0; list-style: none;
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card);
+  overflow: hidden;
 }
-.site-preview__text { display: flex; flex-direction: column; min-width: 0; }
-.site-preview__item { font-size: var(--fl-font-size-sm); font-weight: var(--fl-font-weight-medium); color: var(--fl-text-primary); }
-.site-preview__service { font-size: var(--fl-font-size-xs); color: var(--fl-text-tertiary); }
+@media (min-width: 1024px) { .site-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.site-stat { padding: var(--fl-space-6) var(--site-card-pad); box-shadow: -1px 0 0 var(--fl-border-subtle), 0 -1px 0 var(--fl-border-subtle); }
+.site-stat__label { margin: 0; font-size: var(--fl-font-size-md); font-weight: var(--fl-font-weight-medium); color: var(--fl-text-secondary); }
+.site-stat__value { margin: var(--fl-space-2) 0 var(--fl-space-1); font-family: var(--fl-font-display); font-size: var(--fl-font-size-5xl); font-weight: var(--fl-font-weight-semibold); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.site-stat__hint { margin: 0; font-size: var(--fl-font-size-sm); color: var(--fl-text-tertiary); }
 
-/* Numbers: one stat card, as in the app's overview. */
-.site-stats { padding-block: 0; }
-
-/* Closing band: the dark shell, like the app's side navigation, framed as a card. */
-.fl-mk-cta.fl-mk-band--inverse { background: var(--fl-canvas); }
-.fl-mk-cta.fl-mk-band--inverse > .fl-mk-band__inner {
-  background: var(--fl-shell-bg); border-radius: var(--fl-radius-xl);
-  padding: clamp(var(--fl-space-10), 6vw, var(--fl-space-16)) clamp(var(--fl-space-6), 4vw, var(--fl-space-12));
-  max-width: var(--fl-content-max);
+/* Why stations choose us: three short lines under the networks. */
+.site-pillars { display: grid; gap: var(--fl-space-6); margin: var(--fl-space-10) 0 0; padding: var(--fl-space-10) 0 0; list-style: none; border-top: 1px solid var(--fl-border); }
+@media (min-width: 1024px) { .site-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--fl-space-10); } }
+.site-pillar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fl-space-4); }
+.site-pillar__icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: var(--fl-space-6); height: var(--fl-space-6); margin-top: 2px;
+  border-radius: var(--fl-radius-full); background: var(--fl-shell-bg); color: var(--fl-shell-indicator);
 }
+.site-pillar__icon svg { width: 0.875rem; height: 0.875rem; stroke-width: 2.5; }
+.site-pillar__title { margin: 0; font-size: var(--fl-font-size-lg); font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-primary); }
+.site-pillar__text { margin: var(--fl-space-1-5) 0 0; font-size: var(--fl-font-size-md); line-height: 1.6; color: var(--fl-text-secondary); }
 
-/* Footer: the dark shell with the khaki indicator bar on top, like the portal's sign-in panel. */
+/* Affiliate portal: text beside a picture of the portal's sign-in panel. */
+.site-split { display: grid; gap: var(--fl-space-12); align-items: center; }
+@media (min-width: 1024px) { .site-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--fl-space-20); } }
+.site-checklist { display: grid; gap: var(--fl-space-4); margin: var(--fl-space-8) 0 0; padding: 0; list-style: none; }
+.site-checklist li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--fl-space-3); font-size: var(--fl-font-size-lg); line-height: 1.55; color: var(--fl-text-secondary); }
+.site-checklist strong { font-weight: var(--fl-font-weight-semibold); color: var(--fl-text-primary); }
+
+.site-portal-panel {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 26rem; padding: var(--fl-space-12) var(--fl-space-10) var(--fl-space-10);
+  border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-popover);
+}
+.site-portal-panel__logo { display: block; width: auto; height: 4.5rem; color: var(--fl-shell-indicator); }
+.site-portal-panel .site-shell-label { margin-top: var(--fl-space-4); }
+.site-portal-panel__title { margin: var(--fl-space-16) 0 0; max-width: 18ch; font-family: var(--fl-font-display); font-size: var(--fl-font-size-4xl); font-weight: var(--fl-font-weight-semibold); line-height: 1.15; letter-spacing: -0.02em; color: var(--fl-shell-fg); }
+
+/* Service pages: features in one panel, cells divided by hairlines. */
+.site-feature-panel {
+  display: grid; margin: 0; padding: 0; list-style: none;
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card); overflow: hidden;
+}
+@media (min-width: 768px) { .site-feature-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .site-feature-panel--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.site-feature { padding: var(--fl-space-8) var(--site-card-pad); box-shadow: -1px 0 0 var(--fl-border-subtle), 0 -1px 0 var(--fl-border-subtle); }
+.site-feature__title { margin: 0; font-size: var(--fl-font-size-lg); font-weight: var(--fl-font-weight-semibold); }
+.site-feature__text { margin: var(--fl-space-2) 0 0; font-size: var(--fl-font-size-md); line-height: 1.6; color: var(--fl-text-secondary); }
+
+/* Closing call to action: one white card, text left, action right. */
+.site-cta {
+  display: grid; gap: var(--fl-space-8); align-items: center;
+  padding: var(--fl-space-10) var(--site-card-pad);
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card);
+}
+@media (min-width: 1024px) { .site-cta { grid-template-columns: minmax(0, 1fr) auto; gap: var(--fl-space-16); padding: var(--fl-space-12); } }
+.site-cta .site-h2 { font-size: clamp(var(--fl-font-size-3xl), 1.2rem + 0.8vw, var(--fl-font-size-4xl)); }
+.site-cta .site-lede { font-size: var(--fl-font-size-lg); }
+.site-cta__side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--fl-space-4); }
+@media (min-width: 1024px) { .site-cta__side { align-items: flex-end; } }
+.site-cta__side .fl-mk-contact__list { justify-content: flex-start; }
+
+/* ------------------------------------------------------------ footer (shell) */
+
 .site-footer { position: relative; border-top: 0; }
 .site-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--fl-space-1); background: var(--fl-shell-indicator); }
+.site-footer .fl-mk-footer__inner, .site-footer .fl-mk-footer__legal { max-width: var(--site-max); padding-inline: var(--site-gutter); box-sizing: border-box; }
+.site-footer .site-logo { height: 3rem; color: var(--fl-shell-indicator); }
 
-/* Contact: the form in a card. */
+/* ------------------------------------------------------------ contact page */
+
+.fl-mk-contact-block { background: var(--fl-canvas); border-top: 0; }
+.fl-mk-contact-block .fl-mk-band__inner { max-width: var(--site-max); padding-inline: var(--site-gutter); }
+.fl-mk-contact-block__title { font-weight: var(--fl-font-weight-semibold); letter-spacing: -0.025em; }
 .fl-mk-contact-block__form {
-  padding: clamp(var(--fl-space-6), 3vw, var(--fl-space-8));
-  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl);
-  box-shadow: var(--fl-shadow-card);
+  padding: var(--site-card-pad);
+  background: var(--fl-surface); border: 1px solid var(--fl-border); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card);
 }
+.site-contact-portal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fl-space-2); margin: 0; font-size: var(--fl-font-size-md); color: var(--fl-text-secondary); }
+.contact-form__note { margin-top: var(--fl-space-4); }
 
-/* Stats fill the row as four equal cards. */
-.site-stats .fl-stat-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--fl-space-4); }
-.site-stats .fl-stat { padding: var(--fl-space-5) var(--fl-space-6); border-radius: var(--fl-radius-xl); box-shadow: var(--fl-shadow-card); }
+/* Service-page preview card head. */
+.site-preview__head { display: flex; align-items: center; padding: var(--fl-space-6) var(--fl-space-5); }
+.site-preview__logo { display: block; height: 2.75rem; width: auto; }
+.site-preview__brand { display: flex; align-items: center; gap: var(--fl-space-3); }
+.site-preview__brand > span:last-child { display: flex; flex-direction: column; }
+.site-preview__name { font-family: var(--fl-font-display); font-size: var(--fl-font-size-2xl); font-weight: var(--fl-font-weight-semibold); letter-spacing: -0.015em; color: var(--fl-text-primary); }
+.site-preview__row--check { grid-template-columns: auto minmax(0, 1fr); padding-block: var(--fl-space-4); }
 
-/* Sentence-case labels, as in the apps (overlines are not uppercase). */
-.fl-mk-eyebrow, .fl-mk-product__name, .fl-mk-product__label {
-  text-transform: none; letter-spacing: 0; font-size: var(--fl-font-size-sm); font-weight: var(--fl-font-weight-medium);
-}
-.fl-mk-product__label { color: var(--fl-text-secondary); }
-
-/* Keep the dark closing card inside the page gutters. */
-.fl-mk-cta.fl-mk-band--inverse { padding-inline: var(--fl-page-gutter); }
-
-/* Space between the hero text and the preview card when they stack. */
-.fl-mk-hero__media { margin-top: var(--fl-space-10); }
-@media (min-width: 1024px) { .fl-mk-hero__media { margin-top: 0; } }
-
-/* Accents stay neutral, like the apps: ink arrows and current-page marker instead of Flash red. */
-.fl-mk-textlink__icon { color: var(--fl-text-secondary); }
-.fl-mk-header__link[aria-current]::after { background: var(--fl-text-primary); }
-
-/* Closing card: portal sign-in panel details (khaki bar, broadcast rings). */
-.site-cta > .fl-mk-band__inner { position: relative; isolation: isolate; overflow: hidden; }
-.site-cta > .fl-mk-band__inner::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--fl-space-1); background: var(--fl-shell-indicator); }
-.site-cta .fl-mk-eyebrow { margin: 0; }
-.site-rings {
-  position: absolute; z-index: -1; right: calc(var(--fl-space-16) * -1); bottom: calc(var(--fl-space-16) * -1);
-  width: 24rem; height: 24rem; color: var(--fl-shell-fg); pointer-events: none;
-}
+/* Footer legal line: align the divider with the columns. */
+.site-footer .fl-mk-footer__legal { border-top: 0; }
+.site-footer .fl-mk-footer__legal p { padding-top: var(--fl-space-5); border-top: 1px solid var(--fl-shell-border); }

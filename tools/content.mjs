@@ -14,9 +14,11 @@ export const site = {
     { href: "robot-radio/", label: "Robot Radio" },
     { href: "easy-traffic/", label: "Easy Traffic" },
     { href: "easy-stream/", label: "Easy Stream" },
-    { href: "#networks", label: "Networks", homeOnly: true },
+    { href: "#networks", label: "Networks", home: true },
+    { href: "#affiliates", label: "Affiliates", home: true },
     { href: "contact/", label: "Contact" },
   ],
+  portalUrl: "https://affiliates.flashnetworks.net/login",
   contact: [
     { kind: "email", value: "mike@flashnetworks.net", label: "Email" },
     { kind: "phone", value: "517-927-4570", label: "Phone" },
@@ -24,8 +26,9 @@ export const site = {
 };
 
 export const hero = {
-  title: "Run your station the easy way.",
-  lede: "Robot Radio, Easy Traffic and Easy Stream run the work behind the mic, and our networks deliver customized local news, sports and weather to media companies across the country.",
+  eyebrow: "Flash Networks",
+  title: "The tools and content local radio runs on.",
+  lede: "Robot Radio, Easy Traffic and Easy Stream take the busywork out of running a station. Our networks deliver customized local news, sports and weather to media companies across the country.",
 };
 
 // The three services Jacob wants front and center. Each gets a card on the home page and its own page.
@@ -35,7 +38,7 @@ export const services = [
     name: "Robot Radio",
     tagline: "Local content, produced automatically.",
     summary:
-      "The production system behind the Flash networks. Robot Radio builds station-branded updates from templates and local sources, voices them, and delivers finished audio to every affiliate on schedule.",
+      "The production system behind the Flash networks. It builds station-branded updates, voices them and delivers finished audio on schedule.",
     lede: "Robot Radio is the engine behind The News Flash, The Sports Flash and The Weather Flash. It turns local stories into finished, station-branded audio and gets it to your station on time, every time.",
     features: [
       { title: "Built from templates", description: "Each update is composed from a template for your station: your branding, your music beds, your on-air language." },
@@ -91,6 +94,7 @@ export const networks = [
     product: "news",
     name: "The News Flash",
     title: "Your town. Your stories.",
+    summary: "Quality local news from anchors who focus on one thing: stories that impact the lives of your listeners, not politics.",
     description:
       "“The News Flash” delivers quality local news to our media partners. Our anchors focus on one thing: “Your town. Your stories.” Local stories that impact the lives of your listeners, not politics. We keep your community informed on the events that impact their lives. “The News Flash” reinforces our commitment to local content.",
     logo: { src: "assets/img/newsflash.png", alt: "The News Flash Radio Network", width: 1200, height: 1200 },
@@ -102,6 +106,7 @@ export const networks = [
     name: "The Sports Flash",
     since: "Est. 2002",
     title: "Your teams. Your scores.",
+    summary: "Customized local sports reports since 2002, high school sports included. Built for every format, with your branding and music beds.",
     description:
       "Since 2002, “The Sports Flash” has delivered customized, local sports reports for media companies across the country, focusing on one thing: “Your teams. Your scores.” We drill down for the content that matters most to your listeners. Yes! That includes high school sports.",
     bullets: [
@@ -117,6 +122,7 @@ export const networks = [
     product: "weather",
     name: "The Weather Flash",
     title: "Your town. Your weather.",
+    summary: "24/7/365 local weather with hourly updates on current conditions, temperature, watches and warnings.",
     description:
       "There's nothing more local than the weather, impacting audiences all day, every day. That's why “The Weather Flash” delivers 24/7/365 content with hourly updates that include current conditions, temperature, watches, and warnings. We keep audiences informed when conditions change.",
     logo: { src: "assets/img/weatherflash.png", alt: "The Weather Flash Radio Network", width: 1200, height: 1200 },
@@ -136,6 +142,21 @@ export const pillars = [
   { title: "Zero extra work for your team.", description: "Production, scheduling and delivery are on us. Your staff does nothing differently; the updates just appear." },
   { title: "Built for your format, whatever it is.", description: "From country to Christian talk to AC to sports radio, our headline-driven updates fit any programming format." },
 ];
+
+// The affiliate portal (affiliates.flashnetworks.net), from robot_radio/portal/README.md.
+export const portal = {
+  eyebrow: "Affiliate portal",
+  title: "Everything your station needs, in one sign-in.",
+  intro: "Every Flash Networks affiliate gets the affiliate portal. Your GM, engineers, traffic and billing contacts each see what they need for your station.",
+  panelTitle: "Your station's programming, files and billing, in one place.",
+  features: [
+    { title: "Your station", description: "Station details and the programming you carry, kept current by our team." },
+    { title: "Files", description: "The audio and documents delivered to your station, ready when you need them." },
+    { title: "Billing", description: "Invoices across all of an owner's stations, with secure online payment for GMs and billing contacts." },
+    { title: "Contacts", description: "GMs invite their team and choose who handles engineering, traffic and billing." },
+  ],
+  login: "Affiliate login",
+};
 
 export const cta = {
   title: "Ready to make your station easier to run?",
