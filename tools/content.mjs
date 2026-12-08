@@ -24,7 +24,6 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "Trusted by 850+ affiliate stations since 2002",
   title: "Run your station the easy way.",
   lede: "Robot Radio, Easy Traffic and Easy Stream run the work behind the mic, and our networks deliver customized local news, sports and weather to media companies across the country.",
 };
